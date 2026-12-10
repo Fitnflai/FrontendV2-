@@ -420,7 +420,7 @@ class _SpecialistBookingScreenState extends State<SpecialistBookingScreen> {
                       return _CheckoutBottomSheet(
                         selectedDate: _selectedDate,
                         selectedTime: _selectedTime!,
-                        basePrice: 1.00,
+                        basePrice: 19.99,
                       );
                     },
                   );
@@ -577,7 +577,7 @@ class _CheckoutBottomSheet extends StatefulWidget {
   const _CheckoutBottomSheet({
     required this.selectedDate,
     required this.selectedTime,
-    this.basePrice = 1.00,
+    this.basePrice = 19.99,
   });
 
   @override
