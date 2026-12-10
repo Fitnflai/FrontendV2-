@@ -19,11 +19,11 @@ class _MyTestsScreenState extends State<MyTestsScreen> {
   List<Map<String, dynamic>> _resultados = [];
 
   static const _testDefs = [
-    _TestDef(0, 'sentadillas', '🦵', 'Sentadillas 1 min',       'Fuerza tren inferior',       Icons.accessibility_new_outlined),
-    _TestDef(1, 'cooper',      '🏃', 'Test de Cooper',           'Resistencia cardiovascular', Icons.directions_run_outlined),
-    _TestDef(2, 'flexiones',   '💪', 'Flexiones 1 min',          'Fuerza tren superior',       Icons.fitness_center_outlined),
-    _TestDef(3, 'plancha',     '🧱', 'Plancha abdominal',        'Core / Estabilidad',         Icons.self_improvement_outlined),
-    _TestDef(4, 'inclinacion', '🤸', 'Inclinación hacia adelante','Flexibilidad',              Icons.accessibility_outlined),
+    _TestDef(0, 'pararse_sentarse', '🪑', 'Pararse y sentarse 1 min', 'Fuerza tren inferior',       Icons.accessibility_new_outlined),
+    _TestDef(1, 'cooper',           '🏃', 'Test de Cooper',           'Resistencia cardiovascular', Icons.directions_run_outlined),
+    _TestDef(2, 'flexiones',        '💪', 'Flexiones 1 min',          'Fuerza tren superior',       Icons.fitness_center_outlined),
+    _TestDef(3, 'plancha',          '🧱', 'Plancha abdominal',        'Core / Estabilidad',         Icons.self_improvement_outlined),
+    _TestDef(4, 'inclinacion',      '🤸', 'Inclinación hacia adelante','Flexibilidad',              Icons.accessibility_outlined),
   ];
 
   @override
@@ -55,9 +55,14 @@ class _MyTestsScreenState extends State<MyTestsScreen> {
   Map<String, dynamic>? _resultadoPara(String key) {
     try {
       // Más reciente primero
-      final matches = _resultados
-          .where((r) => ((r['nombre_test'] ?? r['nombreTest']) as String?)?.toLowerCase() == key.toLowerCase())
-          .toList();
+      final lowerKey = key.toLowerCase();
+      final matches = _resultados.where((r) {
+        final name = ((r['nombre_test'] ?? r['nombreTest']) as String?)?.toLowerCase() ?? '';
+        if (lowerKey == 'pararse_sentarse') {
+          return name == 'pararse_sentarse' || name == 'silla_1_min' || name == 'sentadillas';
+        }
+        return name == lowerKey;
+      }).toList();
       if (matches.isEmpty) return null;
       matches.sort((a, b) {
         final fa = DateTime.tryParse(a['fecha_realizacion'] as String? ?? '') ?? DateTime(2000);
@@ -337,7 +342,9 @@ class _TestDef {
   String getName(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     switch (key) {
-      case 'sentadillas': return l10n.myTestsSquatsName;
+      case 'pararse_sentarse':
+      case 'sentadillas':
+        return l10n.myTestsSquatsName;
       case 'cooper': return l10n.myTestsCooperName;
       case 'flexiones': return l10n.myTestsPushupsName;
       case 'plancha': return l10n.myTestsPlankName;
@@ -349,7 +356,9 @@ class _TestDef {
   String getCategory(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     switch (key) {
-      case 'sentadillas': return l10n.myTestsSquatsCategory;
+      case 'pararse_sentarse':
+      case 'sentadillas':
+        return l10n.myTestsSquatsCategory;
       case 'cooper': return l10n.myTestsCooperCategory;
       case 'flexiones': return l10n.myTestsPushupsCategory;
       case 'plancha': return l10n.myTestsPlankCategory;

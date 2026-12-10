@@ -68,7 +68,7 @@ class _TestSelectionScreenState extends State<TestSelectionScreen> {
   }
 
   static const _testKeys = [
-    'sentadillas', 'cooper', 'flexiones', 'plancha', 'inclinacion',
+    'pararse_sentarse', 'cooper', 'flexiones', 'plancha', 'inclinacion',
   ];
 
   @override
@@ -91,7 +91,9 @@ class _TestSelectionScreenState extends State<TestSelectionScreen> {
           final completados = <int>[];
           for (final r in raw) {
             final nombre = ((r['nombre_test'] ?? r['nombreTest']) as String?)?.toLowerCase() ?? '';
-            final idx = _testKeys.indexOf(nombre);
+            final idx = (nombre == 'sentadillas' || nombre == 'silla_1_min')
+                ? 0
+                : _testKeys.indexOf(nombre);
             if (idx != -1 && !completados.contains(idx)) completados.add(idx);
           }
           setState(() {

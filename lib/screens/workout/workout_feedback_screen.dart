@@ -51,6 +51,10 @@ class _WorkoutFeedbackScreenState extends State<WorkoutFeedbackScreen> {
   // Dolor
   bool? _hadPain;
   final _painCtrl = TextEditingController();
+  int _painEva = 3;
+  final _painZoneCtrl = TextEditingController();
+  String? _painType;
+  final Set<String> _alarmSignals = {};
 
   // Notas
   final _notesCtrl = TextEditingController();
@@ -60,6 +64,7 @@ class _WorkoutFeedbackScreenState extends State<WorkoutFeedbackScreen> {
   @override
   void dispose() {
     _painCtrl.dispose();
+    _painZoneCtrl.dispose();
     _notesCtrl.dispose();
     super.dispose();
   }
@@ -106,20 +111,32 @@ class _WorkoutFeedbackScreenState extends State<WorkoutFeedbackScreen> {
         );
 
         // Nueva petición para completar el entrenamiento
+        final Map<String, dynamic> completarBody = {
+          'ejecucion_routine_completa': _completed ?? false,
+          'esfuerzo_percibido':        _rpe,
+          'como_te_sentiste':          _feelings[_feelingIdx].$2,
+          'dolor_o_molestia':          _hadPain ?? false,
+          'texto_dolor_o_molestia':    (_hadPain == true) ? _painCtrl.text.trim() : "",
+          'notas_adicionales':         _notesCtrl.text.trim(),
+        };
+        if (_hadPain == true) {
+          completarBody['nivel_dolor_eva'] = _painEva;
+          final zone = _painZoneCtrl.text.trim();
+          if (zone.isNotEmpty) {
+            completarBody['zona_dolor'] = zone;
+          }
+          if (_painType != null) {
+            completarBody['tipo_dolor'] = _painType;
+          }
+          completarBody['senales_alarma'] = _alarmSignals.toList();
+        }
         await CachedHttp.post(
           Uri.parse('https://apifitnflai.com/entrenamientos/completar/$id'),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $token',
           },
-          body: jsonEncode({
-            'ejecucion_routine_completa': _completed ?? false,
-            'esfuerzo_percibido':        _rpe,
-            'como_te_sentiste':          _feelings[_feelingIdx].$2,
-            'dolor_o_molestia':          _hadPain ?? false,
-            'texto_dolor_o_molestia':    (_hadPain == true) ? _painCtrl.text.trim() : "",
-            'notas_adicionales':         _notesCtrl.text.trim(),
-          }),
+          body: jsonEncode(completarBody),
         );
       }
     } catch (e) {
@@ -475,30 +492,185 @@ class _WorkoutFeedbackScreenState extends State<WorkoutFeedbackScreen> {
       ]),
       if (_hadPain == true) ...[
         const SizedBox(height: 12),
+        _buildPainDetails(theme),
+      ],
+    ]),
+  );
+
+  InputDecoration _painInputDecoration(
+    AppThemeExtensionWrapper theme,
+    String hint,
+  ) =>
+      InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(color: theme.grey, fontSize: 12),
+        filled: true,
+        fillColor: theme.cardDark,
+        contentPadding: const EdgeInsets.all(12),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: theme.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: theme.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(color: theme.orange, width: 1.5),
+        ),
+      );
+
+  Widget _buildPainDetails(AppThemeExtensionWrapper theme) {
+    final l10n = AppLocalizations.of(context);
+    final painTypes = [
+      ('articulación', l10n.workoutFeedbackPainTypeJoint),
+      ('muscular', l10n.workoutFeedbackPainTypeMuscular),
+      ('óseo', l10n.workoutFeedbackPainTypeBone),
+    ];
+    final alarmOptions = [
+      ('dolor_pecho', l10n.workoutFeedbackAlarmChestPain),
+      ('hinchazon', l10n.workoutFeedbackAlarmSwelling),
+      ('mareo', l10n.workoutFeedbackAlarmDizziness),
+      ('falta_aire', l10n.workoutFeedbackAlarmShortnessBreath),
+      ('hormigueo', l10n.workoutFeedbackAlarmTingling),
+      ('incapacidad_apoyar', l10n.workoutFeedbackAlarmCantMove),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
         TextFormField(
           controller: _painCtrl,
           maxLines: 2,
           style: TextStyle(color: theme.white, fontSize: 13),
-          decoration: InputDecoration(
-            hintText: AppLocalizations.of(context).workoutFeedbackPainHint,
-            hintStyle: TextStyle(color: theme.grey, fontSize: 12),
-            filled: true, fillColor: theme.cardDark,
-            contentPadding: const EdgeInsets.all(12),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: theme.border)),
-            enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: theme.border)),
-            focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(
-                    color: theme.orange, width: 1.5)),
+          decoration: _painInputDecoration(theme, l10n.workoutFeedbackPainHint),
+        ),
+        const SizedBox(height: 14),
+        // nivel_dolor_eva (0-10)
+        Row(
+          children: [
+            Text(
+              l10n.workoutFeedbackPainEvaLabel,
+              style: TextStyle(
+                color: theme.greyLight,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const Spacer(),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              decoration: BoxDecoration(
+                color: theme.redText.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                '$_painEva / 10',
+                style: TextStyle(
+                  color: theme.redText,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+        SliderTheme(
+          data: SliderTheme.of(context).copyWith(
+            activeTrackColor: theme.redText,
+            inactiveTrackColor: theme.cardDark,
+            thumbColor: theme.redText,
+            overlayColor: theme.redText.withValues(alpha: 0.15),
+            trackHeight: 5,
+          ),
+          child: Slider(
+            value: _painEva.toDouble(),
+            min: 0,
+            max: 10,
+            divisions: 10,
+            onChanged: (v) => setState(() => _painEva = v.round()),
           ),
         ),
+        const SizedBox(height: 8),
+        // zona_dolor
+        Text(
+          l10n.workoutFeedbackPainZoneLabel,
+          style: TextStyle(
+            color: theme.greyLight,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 6),
+        TextFormField(
+          controller: _painZoneCtrl,
+          style: TextStyle(color: theme.white, fontSize: 13),
+          decoration: _painInputDecoration(theme, l10n.workoutFeedbackPainZoneHint),
+        ),
+        const SizedBox(height: 14),
+        // tipo_dolor
+        Text(
+          l10n.workoutFeedbackPainTypeLabel,
+          style: TextStyle(
+            color: theme.greyLight,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: painTypes.map((entry) {
+            final value = entry.$1;
+            final label = entry.$2;
+            final selected = _painType == value;
+            return _PainOptionChip(
+              label: label,
+              selected: selected,
+              activeColor: theme.orange,
+              onTap: () => setState(() {
+                _painType = selected ? null : value;
+              }),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 14),
+        // senales_alarma
+        Text(
+          '${l10n.workoutFeedbackAlarmSignalsLabel} (${l10n.workoutFeedbackOptional})',
+          style: TextStyle(
+            color: theme.greyLight,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: alarmOptions.map((entry) {
+            final value = entry.$1;
+            final label = entry.$2;
+            final selected = _alarmSignals.contains(value);
+            return _PainOptionChip(
+              label: label,
+              selected: selected,
+              activeColor: theme.redText,
+              onTap: () => setState(() {
+                if (selected) {
+                  _alarmSignals.remove(value);
+                } else {
+                  _alarmSignals.add(value);
+                }
+              }),
+            );
+          }).toList(),
+        ),
       ],
-    ]),
-  );
+    );
+  }
 
   Widget _buildNotesCard(AppThemeExtensionWrapper theme) => Container(
     padding: const EdgeInsets.all(16),
@@ -626,6 +798,48 @@ class _ChoiceBtn extends StatelessWidget {
                 color: selected ? activeColor : theme.greyLight,
                 fontSize: 14,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w400))),
+      ),
+    );
+  }
+}
+
+class _PainOptionChip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final Color activeColor;
+  final VoidCallback onTap;
+
+  const _PainOptionChip({
+    required this.label,
+    required this.selected,
+    required this.activeColor,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.themeColors;
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? activeColor.withValues(alpha: 0.14) : theme.cardDark,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: selected ? activeColor : theme.border,
+            width: selected ? 1.5 : 1,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected ? activeColor : theme.greyLight,
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+          ),
+        ),
       ),
     );
   }

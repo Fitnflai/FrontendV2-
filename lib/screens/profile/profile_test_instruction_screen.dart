@@ -9,11 +9,13 @@ import 'profile_test_timer_screen.dart';
 class ProfileTestInstructionScreen extends StatelessWidget {
   final int testIndex;
   final String? idResultadoExistente;
+  final int? semanaNumero;
 
   const ProfileTestInstructionScreen({
     super.key,
     required this.testIndex,
     this.idResultadoExistente,
+    this.semanaNumero,
   });
 
   @override
@@ -82,6 +84,23 @@ class ProfileTestInstructionScreen extends StatelessWidget {
                     style: TextStyle(
                         color: theme.textSecondary, fontSize: 13,
                         height: 1.6)),
+                if (test.imageAsset != null) ...[
+                  const SizedBox(height: 16),
+                  Container(
+                    width: double.infinity,
+                    height: 190,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: theme.border),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: Image.asset(
+                      test.imageAsset!,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 24),
 
                 // Pasos
@@ -178,6 +197,7 @@ class ProfileTestInstructionScreen extends StatelessWidget {
                     builder: (_) => ProfileTestTimerScreen(
                       testIndex:            testIndex,
                       idResultadoExistente: idResultadoExistente,
+                      semanaNumero:         semanaNumero,
                     ),
                   ),
                 ),

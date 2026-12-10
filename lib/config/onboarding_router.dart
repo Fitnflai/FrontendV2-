@@ -125,7 +125,10 @@ class OnboardingRouter {
             squatsTestCompleted = tests.any((test) {
               final name = ((test['nombre_test'] ?? test['nombreTest']) as String?)?.toLowerCase() ?? '';
               final isDone = test['completado'] == null || test['completado'] == true;
-              return name == 'sentadillas' && isDone;
+              return (name == 'pararse_sentarse' ||
+                      name == 'silla_1_min' ||
+                      name == 'sentadillas') &&
+                  isDone;
             });
           }
         } catch (e) {

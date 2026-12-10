@@ -1730,6 +1730,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileMenuWeeklyReport => 'Configure weekly report';
 
   @override
+  String get profileMenuWeeklyAnthropometry => 'Weekly weight & waist log';
+
+  @override
+  String get homeWeeklyAnthropometryTitle => 'Weekly body check-in';
+
+  @override
+  String get homeWeeklyAnthropometryDesc =>
+      'Log your weight and waist this week to track your progress.';
+
+  @override
+  String get anthropometryTitle => 'Weekly body log';
+
+  @override
+  String get anthropometrySubtitle =>
+      'Record your weekly weight and optional waist measurement.';
+
+  @override
+  String get anthropometryWeightLabel => 'Weight (kg) *';
+
+  @override
+  String get anthropometryWeightHint => 'E.g. 74.5';
+
+  @override
+  String get anthropometryWeightRequired => 'Please enter your weight in kg';
+
+  @override
+  String get anthropometryWeightInvalid =>
+      'Enter a valid weight greater than 0';
+
+  @override
+  String get anthropometryWaistLabel => 'Waist (cm)';
+
+  @override
+  String get anthropometryWaistHint => 'Optional — e.g. 82.0';
+
+  @override
+  String get anthropometryWaistInvalid => 'Enter a valid waist measurement';
+
+  @override
+  String get anthropometryWeekLabel => 'Week number';
+
+  @override
+  String get anthropometryWeekHint => 'Optional — e.g. 1';
+
+  @override
+  String get anthropometryDateLabel => 'Record date';
+
+  @override
+  String get anthropometrySaveBtn => 'Save weekly log';
+
+  @override
+  String get anthropometrySaveSuccess => 'Weekly log saved successfully';
+
+  @override
+  String get anthropometrySaveError => 'Could not save log. Please try again.';
+
+  @override
+  String get anthropometryHistoryTitle => 'Chronological history';
+
+  @override
+  String get anthropometryHistoryEmpty => 'No body measurements recorded yet.';
+
+  @override
+  String get anthropometryHistoryError => 'Could not load history';
+
+  @override
+  String anthropometryWeekBadge(int week) {
+    return 'Week $week';
+  }
+
+  @override
   String get profileSectionPreferences => 'MY PREFERENCES';
 
   @override
@@ -2253,7 +2324,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myTestsSection => 'YOUR TESTS';
 
   @override
-  String get myTestsSquatsName => 'Squats 1 min';
+  String get myTestsSquatsName => 'Sit-to-Stand 1 min';
 
   @override
   String get myTestsSquatsCategory => 'Lower body strength';
@@ -3012,6 +3083,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutFeedbackPainHint => 'Body part, type of pain...';
 
   @override
+  String get workoutFeedbackPainEvaLabel => 'Pain level (VAS 0–10)';
+
+  @override
+  String get workoutFeedbackPainZoneLabel => 'Pain area';
+
+  @override
+  String get workoutFeedbackPainZoneHint =>
+      'E.g.: Left knee, right shoulder...';
+
+  @override
+  String get workoutFeedbackPainTypeLabel => 'Pain type';
+
+  @override
+  String get workoutFeedbackPainTypeJoint => 'Joint';
+
+  @override
+  String get workoutFeedbackPainTypeMuscular => 'Muscular';
+
+  @override
+  String get workoutFeedbackPainTypeBone => 'Bone';
+
+  @override
+  String get workoutFeedbackAlarmSignalsLabel => 'Warning signs';
+
+  @override
+  String get workoutFeedbackAlarmChestPain => 'Chest pain';
+
+  @override
+  String get workoutFeedbackAlarmSwelling => 'Swelling';
+
+  @override
+  String get workoutFeedbackAlarmDizziness => 'Dizziness';
+
+  @override
+  String get workoutFeedbackAlarmShortnessBreath => 'Shortness of breath';
+
+  @override
+  String get workoutFeedbackAlarmTingling => 'Tingling / numbness';
+
+  @override
+  String get workoutFeedbackAlarmCantMove => 'Unable to bear weight';
+
+  @override
   String get workoutFeedbackAdditionalNotes => 'Additional notes';
 
   @override
@@ -3116,7 +3230,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingTestSelectionInfo =>
-      'The squats test is mandatory. The others enrich your profile and make your plan more accurate.';
+      'The sit-to-stand chair test is mandatory. The others enrich your profile and make your plan more accurate.';
 
   @override
   String onboardingTestSelectionStartBtn(String title) {
@@ -3160,77 +3274,78 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get testSquatsTitle => 'Squats in 1 minute';
+  String get testSquatsTitle => 'Sit-to-Stand (Chair) 1 min';
 
   @override
   String get testSquatsTag => 'Lower body strength';
 
   @override
   String get testSquatsDescShort =>
-      'Stand up, feet shoulder-width apart. Lower down to 90° knee flexion.';
+      'Sit on a firm chair and stand up fully as many times as possible in 1 minute.';
 
   @override
   String get testSquatsDescLong =>
-      'This test helps us estimate your lower body muscular endurance and adjust your training starting point.';
+      'Count how many times you can sit down on a chair and stand up completely in 1 minute. Measures lower body functional strength and endurance.';
 
   @override
   String get testSquatsDurationLabel => '1 min';
 
   @override
-  String get testSquatsStartLabel => 'Start Squats';
+  String get testSquatsStartLabel => 'Start Chair Test';
 
   @override
-  String get testSquatsPrepHint => 'Stand up, feet shoulder-width apart';
+  String get testSquatsPrepHint =>
+      'Sit on a firm chair, feet flat on the floor';
 
   @override
-  String get testSquatsResultHint => 'Count complete repetitions';
+  String get testSquatsResultHint => 'Count complete stand-ups';
 
   @override
   String get testSquatsMeasuresDesc =>
-      'Strength endurance of quadriceps, glutes, and hamstrings. Predicts your capacity to maintain posture on bike, running stride, and power in any sporting discipline.';
+      'Functional strength and endurance of quadriceps, glutes, and hamstrings. Predicts lower body power and daily movement capacity.';
 
   @override
   String get testSquatsStep1Main =>
-      'Stand with feet shoulder-width apart. Toes slightly pointed outward (15–30°).';
+      'Sit in the middle of a firm chair without armrests, feet flat on the floor shoulder-width apart.';
 
   @override
   String get testSquatsStep1Tip =>
-      'No special footwear is needed — barefoot works perfectly.';
+      'Place the chair against a wall so it cannot slide.';
 
   @override
   String get testSquatsStep2Main =>
-      'Lower down until thighs are parallel to the floor — or as close as possible. Straight back, chest up.';
+      'Cross your arms over your chest (or keep them at your sides without pushing off).';
 
   @override
   String get testSquatsStep2Tip =>
-      'If you don\'t reach parallel, go as low as you can without pain.';
+      'Avoid using your hands to push off your thighs or the chair.';
 
   @override
   String get testSquatsStep3Main =>
-      'Rise by pushing through your heels. Fully extend knees and hips when reaching the top.';
+      'Stand up completely extending your knees and hips, then sit back down until your glutes touch the seat.';
 
   @override
   String get testSquatsStep3Tip =>
-      'Each rep counts only if you go all the way down AND all the way up.';
+      'Each rep counts only when you stand all the way up and sit back down.';
 
   @override
   String get testSquatsStep4Main =>
-      'Repeat at a pace you can maintain for the full 60 seconds. You can pause briefly if needed.';
+      'Repeat at a steady pace you can sustain for the full 60 seconds.';
 
   @override
   String get testSquatsStep4Tip => 'The timer does not stop.';
 
   @override
   String get testSquatsError1 =>
-      'Knees caving in — knees should always follow the direction of the feet.';
+      'Pushing off with hands — keep arms crossed or free without helping yourself up.';
 
   @override
   String get testSquatsError2 =>
-      'Heels lifting — if this happens, widen stance or place something thin under heels.';
+      'Not standing up fully — extend hips and knees completely on every rep.';
 
   @override
   String get testSquatsError3 =>
-      'Rounded back — keep chest high throughout the movement.';
+      'Not sitting all the way down — your glutes must touch the chair before standing again.';
 
   @override
   String get testCooperTitle => 'Cooper Test';

@@ -1739,6 +1739,80 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profileMenuWeeklyReport => 'Configurar reporte semanal';
 
   @override
+  String get profileMenuWeeklyAnthropometry =>
+      'Registro semanal de peso y cintura';
+
+  @override
+  String get homeWeeklyAnthropometryTitle => 'Registro corporal semanal';
+
+  @override
+  String get homeWeeklyAnthropometryDesc =>
+      'Registra tu peso y cintura de esta semana para seguir tu progreso.';
+
+  @override
+  String get anthropometryTitle => 'Registro corporal semanal';
+
+  @override
+  String get anthropometrySubtitle =>
+      'Registra tu peso semanal y opcionalmente tu medida de cintura.';
+
+  @override
+  String get anthropometryWeightLabel => 'Peso (kg) *';
+
+  @override
+  String get anthropometryWeightHint => 'Ej. 74.5';
+
+  @override
+  String get anthropometryWeightRequired => 'Ingresa tu peso en kg';
+
+  @override
+  String get anthropometryWeightInvalid => 'Ingresa un peso válido mayor a 0';
+
+  @override
+  String get anthropometryWaistLabel => 'Cintura (cm)';
+
+  @override
+  String get anthropometryWaistHint => 'Opcional — ej. 82.0';
+
+  @override
+  String get anthropometryWaistInvalid =>
+      'Ingresa una medida de cintura válida';
+
+  @override
+  String get anthropometryWeekLabel => 'Número de semana';
+
+  @override
+  String get anthropometryWeekHint => 'Opcional — ej. 1';
+
+  @override
+  String get anthropometryDateLabel => 'Fecha de registro';
+
+  @override
+  String get anthropometrySaveBtn => 'Guardar registro semanal';
+
+  @override
+  String get anthropometrySaveSuccess =>
+      'Registro semanal guardado correctamente';
+
+  @override
+  String get anthropometrySaveError =>
+      'No se pudo guardar el registro. Intenta de nuevo.';
+
+  @override
+  String get anthropometryHistoryTitle => 'Historial cronológico';
+
+  @override
+  String get anthropometryHistoryEmpty => 'Aún no tienes registros corporales.';
+
+  @override
+  String get anthropometryHistoryError => 'No se pudo cargar el historial';
+
+  @override
+  String anthropometryWeekBadge(int week) {
+    return 'Semana $week';
+  }
+
+  @override
   String get profileSectionPreferences => 'MIS PREFERENCIAS';
 
   @override
@@ -2263,7 +2337,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myTestsSection => 'TUS TESTS';
 
   @override
-  String get myTestsSquatsName => 'Sentadillas 1 min';
+  String get myTestsSquatsName => 'Pararse y sentarse 1 min';
 
   @override
   String get myTestsSquatsCategory => 'Fuerza tren inferior';
@@ -3030,6 +3104,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get workoutFeedbackPainHint => 'Zona del cuerpo, tipo de dolor...';
 
   @override
+  String get workoutFeedbackPainEvaLabel => 'Nivel de dolor (EVA 0–10)';
+
+  @override
+  String get workoutFeedbackPainZoneLabel => 'Zona del dolor';
+
+  @override
+  String get workoutFeedbackPainZoneHint =>
+      'Ej: Rodilla izquierda, hombro derecho...';
+
+  @override
+  String get workoutFeedbackPainTypeLabel => 'Tipo de dolor';
+
+  @override
+  String get workoutFeedbackPainTypeJoint => 'Articulación';
+
+  @override
+  String get workoutFeedbackPainTypeMuscular => 'Muscular';
+
+  @override
+  String get workoutFeedbackPainTypeBone => 'Óseo';
+
+  @override
+  String get workoutFeedbackAlarmSignalsLabel => 'Señales de alarma';
+
+  @override
+  String get workoutFeedbackAlarmChestPain => 'Dolor en el pecho';
+
+  @override
+  String get workoutFeedbackAlarmSwelling => 'Hinchazón';
+
+  @override
+  String get workoutFeedbackAlarmDizziness => 'Mareo';
+
+  @override
+  String get workoutFeedbackAlarmShortnessBreath => 'Falta de aire';
+
+  @override
+  String get workoutFeedbackAlarmTingling => 'Hormigueo';
+
+  @override
+  String get workoutFeedbackAlarmCantMove => 'Incapacidad de apoyar';
+
+  @override
   String get workoutFeedbackAdditionalNotes => 'Notas adicionales';
 
   @override
@@ -3137,7 +3254,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingTestSelectionInfo =>
-      'El test de sentadillas es obligatorio. Los demás enriquecen tu perfil y hacen el plan más preciso.';
+      'El test de pararse y sentarse de una silla es obligatorio. Los demás enriquecen tu perfil y hacen el plan más preciso.';
 
   @override
   String onboardingTestSelectionStartBtn(String title) {
@@ -3182,77 +3299,78 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get testSquatsTitle => 'Sentadillas en 1 minuto';
+  String get testSquatsTitle => 'Pararse y sentarse (Silla) 1 min';
 
   @override
   String get testSquatsTag => 'Fuerza de tren inferior';
 
   @override
   String get testSquatsDescShort =>
-      'De pie, pies al ancho de hombros. Bajar hasta 90° de flexión de rodilla.';
+      'Siéntate en una silla firme y párate completamente tantas veces como puedas en 1 minuto.';
 
   @override
   String get testSquatsDescLong =>
-      'Esta prueba nos ayuda a estimar tu resistencia muscular del tren inferior y ajustar el punto de partida de tu entrenamiento.';
+      'Cuenta cuántas veces puedes sentarte y pararte de una silla en 1 minuto. Mide la fuerza funcional de tus piernas y tu resistencia muscular.';
 
   @override
   String get testSquatsDurationLabel => '1 min';
 
   @override
-  String get testSquatsStartLabel => 'Iniciar Sentadillas';
+  String get testSquatsStartLabel => 'Iniciar test de silla';
 
   @override
-  String get testSquatsPrepHint => 'De pie, pies al ancho de hombros';
+  String get testSquatsPrepHint =>
+      'Siéntate en una silla firme, pies apoyados en el suelo';
 
   @override
   String get testSquatsResultHint => 'Cuenta las repeticiones completas';
 
   @override
   String get testSquatsMeasuresDesc =>
-      'Fuerza resistencia de cuádriceps, glúteos e isquiotibiales. Predice tu capacidad para mantener la postura en bici, la zancada en carrera y la potencia en cualquier disciplina deportiva.';
+      'Fuerza resistencia funcional de cuádriceps, glúteos e isquiotibiales. Predice tu potencia en tren inferior y capacidad de movimiento.';
 
   @override
   String get testSquatsStep1Main =>
-      'Párate con los pies al ancho de los hombros. Punta de los pies ligeramente hacia afuera (15–30°).';
+      'Siéntate en el centro de una silla firme sin apoyabrazos, con los pies apoyados al ancho de los hombros.';
 
   @override
   String get testSquatsStep1Tip =>
-      'No es necesario calzado especial — descalzo funciona perfectamente.';
+      'Apoya la silla contra una pared para que no se deslice.';
 
   @override
   String get testSquatsStep2Main =>
-      'Baja hasta que tus muslos queden paralelos al suelo — o lo más cerca posible. Espalda recta, pecho arriba.';
+      'Cruza los brazos sobre el pecho (o mantenlos a los lados sin impulsarte con las manos).';
 
   @override
   String get testSquatsStep2Tip =>
-      'Si no llegas al paralelo, llega hasta donde puedas sin dolor.';
+      'Evita empujarte con las manos sobre los muslos o la silla.';
 
   @override
   String get testSquatsStep3Main =>
-      'Sube empujando con los talones. Extiende completamente las rodillas y caderas al llegar arriba.';
+      'Párate extendiendo completamente rodillas y caderas, y vuelve a sentarte tocando el asiento.';
 
   @override
   String get testSquatsStep3Tip =>
-      'Cada repetición cuenta solo si llegas abajo y arriba completamente.';
+      'Cada repetición cuenta solo si te paras por completo y vuelves a sentarte.';
 
   @override
   String get testSquatsStep4Main =>
-      'Repite al ritmo que puedas mantener durante los 60 segundos completos. Puedes pausar brevemente si lo necesitas.';
+      'Repite al ritmo que puedas mantener durante los 60 segundos completos.';
 
   @override
   String get testSquatsStep4Tip => 'El cronómetro no se detiene.';
 
   @override
   String get testSquatsError1 =>
-      'Rodillas hacia adentro — las rodillas siempre deben seguir la dirección de los pies.';
+      'Impulsarse con las manos — mantén los brazos cruzados o libres sin ayudarte.';
 
   @override
   String get testSquatsError2 =>
-      'Talones levantados — si se pasan, separa más los pies o coloca algo delgado bajo los talones.';
+      'No extender del todo — párate completamente en cada repetición.';
 
   @override
   String get testSquatsError3 =>
-      'Espalda redondeada — mantén el pecho alto durante todo el movimiento.';
+      'No llegar a sentarse — los glúteos deben tocar la silla antes de volver a subir.';
 
   @override
   String get testCooperTitle => 'Test de Cooper';

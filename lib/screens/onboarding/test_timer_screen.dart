@@ -136,7 +136,7 @@ class _TestTimerScreenState extends State<TestTimerScreen>
 
   // Mapeo nombre_test por índice
   static const _testNames = [
-    'Sentadillas',
+    'Pararse_Sentarse',
     'Cooper',
     'Flexiones',
     'Plancha',
@@ -186,6 +186,7 @@ class _TestTimerScreenState extends State<TestTimerScreen>
           'nombre_test': _testNames[widget.testIndex],
           'valor':       valorEnviar,
           'unidad':      _cfg.unit == 'opciones' ? 'nivel' : _cfg.unit,
+          'semana_numero': 1,
         }),
       );
       debugPrint('TEST RESULT: ${res.statusCode} ${res.body}');

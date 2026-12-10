@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../../config/app_colors.dart';
 import '../../l10n/app_localizations.dart';
+import '../../providers/auth_provider.dart';
 import 'step5_test_selection_screen.dart';
 import 'step5_test_timer_screen.dart';
 
@@ -38,10 +40,12 @@ class TestStep {
 // ─── All tests data ────────────────────────────────────────────
 List<TestData> getTests(BuildContext context) {
   final l10n = AppLocalizations.of(context);
+  final genero = context.read<AuthProvider>().user?.genero?.toLowerCase() ?? '';
+  final isFemale = genero.startsWith('f') || genero.contains('mujer');
   return [
-    // 1. Sentadillas en 1 minuto
+    // 1. Pararse y sentarse (Silla 1 min)
     TestData(
-      icon: '🦵',
+      icon: '🪑',
       tag: l10n.testSquatsTag,
       title: l10n.testSquatsTitle,
       description: l10n.testSquatsDescLong,
@@ -59,7 +63,7 @@ List<TestData> getTests(BuildContext context) {
       measuresTitle: l10n.onboardingTestInstructionMeasuresTitle,
       measuresDesc: l10n.testSquatsMeasuresDesc,
       startLabel: l10n.testSquatsStartLabel,
-      imageAsset: 'assets/images/tests/sentadillas.jpg',
+      imageAsset: 'assets/images/tests/pararse_sentarse.jpg',
     ),
 
     // 2. Test de Cooper
@@ -82,7 +86,9 @@ List<TestData> getTests(BuildContext context) {
       measuresTitle: l10n.onboardingTestInstructionMeasuresTitle,
       measuresDesc: l10n.testCooperMeasuresDesc,
       startLabel: l10n.testCooperStartLabel,
-      imageAsset: 'assets/images/tests/test_de_cooper.jpg',
+      imageAsset: isFemale
+          ? 'assets/images/tests/cooper_female.jpg'
+          : 'assets/images/tests/cooper_male.jpg',
     ),
 
     // 3. Flexiones en 1 minuto
@@ -105,7 +111,9 @@ List<TestData> getTests(BuildContext context) {
       measuresTitle: l10n.onboardingTestInstructionMeasuresTitle,
       measuresDesc: l10n.testPushupsMeasuresDesc,
       startLabel: l10n.testPushupsStartLabel,
-      imageAsset: 'assets/images/tests/flexiones_de_pecho.jpg',
+      imageAsset: isFemale
+          ? 'assets/images/tests/flexiones_female.jpg'
+          : 'assets/images/tests/flexiones_male.jpg',
     ),
 
     // 4. Plancha abdominal
@@ -129,7 +137,9 @@ List<TestData> getTests(BuildContext context) {
       measuresTitle: l10n.onboardingTestInstructionMeasuresTitle,
       measuresDesc: l10n.testPlankMeasuresDesc,
       startLabel: l10n.testPlankStartLabel,
-      imageAsset: 'assets/images/tests/plancha_abdominal.jpeg',
+      imageAsset: isFemale
+          ? 'assets/images/tests/plancha_female.jpg'
+          : 'assets/images/tests/plancha_male.jpg',
     ),
 
     // 5. Inclinación hacia adelante
@@ -152,7 +162,9 @@ List<TestData> getTests(BuildContext context) {
       measuresTitle: l10n.onboardingTestInstructionMeasuresTitle,
       measuresDesc: l10n.testFlexibilityMeasuresDesc,
       startLabel: l10n.testFlexibilityStartLabel,
-      imageAsset: 'assets/images/tests/inclinacion_hacia_adelante.jpg',
+      imageAsset: isFemale
+          ? 'assets/images/tests/inclinacion_female.jpg'
+          : 'assets/images/tests/inclinacion_male.jpg',
     ),
   ];
 }

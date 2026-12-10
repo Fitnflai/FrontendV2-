@@ -11,7 +11,9 @@ import '../../providers/auth_provider.dart';
 
 import 'package:fitnflaifrontendv2/providers/health_provider.dart';
 import 'package:fitnflaifrontendv2/services/health/health_repository.dart';
+import '../../services/anthropometry_service.dart';
 import '../profile/connected_apps_screen.dart';
+import '../profile/weekly_anthropometry_screen.dart';
 import 'daily_checkin_screen.dart';
 import '../workout/widgets/workout_adjustment_bottom_sheet.dart';
 import '../workout/workout_detail_screen.dart';
@@ -35,6 +37,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Map<String, dynamic>? _entrenamientoHoy;
   final Map<String, Map<String, dynamic>> _planPorFecha = {};
   bool _checkinDone     = false;
+  bool _anthropometryDoneThisWeek = true;
   bool _hasFetched = false;
   bool _isLoading = false;
   String? _errorMessage;
@@ -75,7 +78,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final auth = Provider.of<AuthProvider>(context);
     if (auth.status == AuthStatus.authenticated && !_hasFetched) {
       _hasFetched = true;
-      Future.microtask(() => _loadWeek(_selectedDay));
+      Future.microtask(() {
+        _loadWeek(_selectedDay);
+        _loadAnthropometryState();
+      });
     }
   }
 
@@ -90,6 +96,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_checkinKey, _fmt(DateTime.now()));
     if (mounted) setState(() => _checkinDone = true);
+  }
+
+  Future<void> _loadAnthropometryState() async {
+    final localDone = await AnthropometryService.isCurrentWeekDoneLocally();
+    if (!mounted) return;
+    final token = context.read<AuthProvider>().token ?? '';
+    if (token.isEmpty) {
+      setState(() => _anthropometryDoneThisWeek = localDone);
+      return;
+    }
+    try {
+      final records = await AnthropometryService.fetchHistory(token);
+      final hasThisWeek = AnthropometryService.hasRecordInCurrentWeek(records);
+      if (hasThisWeek) {
+        await AnthropometryService.markCurrentWeekDoneLocally();
+      }
+      if (mounted) {
+        setState(() => _anthropometryDoneThisWeek = hasThisWeek);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _anthropometryDoneThisWeek = localDone);
+      }
+    }
   }
 
   Future<void> _loadWeek(DateTime day, {bool silent = false}) async {
@@ -341,6 +371,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 await Future.wait([
                   _loadWeek(_selectedDay),
                   _loadCheckinState(),
+                  _loadAnthropometryState(),
                   context.read<HealthProvider>().manualSync(),
                 ]);
               },
@@ -370,6 +401,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             await _loadWeek(_selectedDay, silent: true);
                           }
                         }
+                      }
+                    }),
+                    const SizedBox(height: 14),
+                  ],
+
+                  // ── Weekly anthropometry banner — oculto si ya registró esta semana ──
+                  if (!_anthropometryDoneThisWeek) ...[
+                    _WeeklyAnthropometryBanner(onTap: () async {
+                      final completed = await Navigator.push<bool>(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const WeeklyAnthropometryScreen(
+                            popOnSave: true,
+                          ),
+                        ),
+                      );
+                      if (completed == true && mounted) {
+                        setState(() => _anthropometryDoneThisWeek = true);
+                      } else {
+                        await _loadAnthropometryState();
                       }
                     }),
                     const SizedBox(height: 14),
@@ -1211,6 +1262,85 @@ class _DailyCheckBanner extends StatelessWidget {
             child: Icon(Icons.chevron_right, color: theme.primary, size: 20),
           ),
         ]),
+      ),
+    );
+  }
+}
+
+class _WeeklyAnthropometryBanner extends StatelessWidget {
+  final VoidCallback onTap;
+  const _WeeklyAnthropometryBanner({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.themeColors;
+    final l10n = AppLocalizations.of(context);
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              theme.orange.withValues(alpha: 0.25),
+              theme.primary.withValues(alpha: 0.16),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: theme.orange.withValues(alpha: 0.65),
+            width: 1.5,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: theme.orange.withValues(alpha: 0.12),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            const Text('⚖️', style: TextStyle(fontSize: 28)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.homeWeeklyAnthropometryTitle,
+                    style: TextStyle(
+                      color: theme.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    l10n.homeWeeklyAnthropometryDesc,
+                    style: TextStyle(
+                      color: theme.grey,
+                      fontSize: 12,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: theme.orange.withValues(alpha: 0.15),
+              ),
+              child: Icon(Icons.chevron_right, color: theme.orange, size: 20),
+            ),
+          ],
+        ),
       ),
     );
   }

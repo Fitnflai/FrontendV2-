@@ -629,14 +629,14 @@ class _TestResultCards extends StatelessWidget {
         'desc': isEs ? 'El core es la base de todo movimiento. Un core fuerte reduce lesiones.' : 'The core is the foundation of all movement. A strong core reduces injuries.',
       },
       {
-        'nombre': 'sentadillas',
+        'nombre': 'pararse_sentarse',
         'titulo': isEs ? 'Fuerza de tren inferior' : 'Lower body strength',
-        'subtitulo': isEs ? 'Sentadillas en 1 minuto' : 'Squats in 1 minute',
-        'emoji': '🦵',
+        'subtitulo': isEs ? 'Pararse y sentarse (Silla) 1 min' : 'Sit-to-Stand (Chair) 1 min',
+        'emoji': '🪑',
         'accent': const Color(0xFF8A4A10),
         'bg': const Color(0xFF1E1208),
         'labels': isEs ? ['Bajo', 'Medio', 'Bueno', 'Alto', 'Élite'] : ['Low', 'Medium', 'Good', 'High', 'Elite'],
-        'desc': isEs ? 'La fuerza de tus piernas determina cuánto puedes sostener el ritmo sin lesionarte.' : 'Your leg strength determines how long you can sustain the pace without injury.',
+        'desc': isEs ? 'La fuerza funcional de tus piernas determina cuánto puedes sostener el ritmo sin lesionarte.' : 'Your functional leg strength determines how long you can sustain the pace without injury.',
       },
       {
         'nombre': 'inclinacion',
@@ -653,9 +653,14 @@ class _TestResultCards extends StatelessWidget {
 
   Map<String, dynamic>? _findTest(String nombre) {
     try {
-      return tests.firstWhere(
-        (t) => ((t['nombre_test'] ?? t['nombreTest']) as String?)?.toLowerCase() == nombre.toLowerCase(),
-      );
+      final lower = nombre.toLowerCase();
+      return tests.firstWhere((t) {
+        final tName = ((t['nombre_test'] ?? t['nombreTest']) as String?)?.toLowerCase() ?? '';
+        if (lower == 'pararse_sentarse') {
+          return tName == 'pararse_sentarse' || tName == 'silla_1_min' || tName == 'sentadillas';
+        }
+        return tName == lower;
+      });
     } catch (_) {
       return null;
     }
@@ -663,6 +668,8 @@ class _TestResultCards extends StatelessWidget {
 
   double _calcPuntaje(String nombre, double valor) {
     switch (nombre) {
+      case 'pararse_sentarse':
+      case 'silla_1_min':
       case 'sentadillas':
         if (valor >= 45) return 4;
         if (valor >= 35) return 3;

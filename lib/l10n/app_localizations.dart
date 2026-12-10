@@ -3203,6 +3203,138 @@ abstract class AppLocalizations {
   /// **'Configure weekly report'**
   String get profileMenuWeeklyReport;
 
+  /// No description provided for @profileMenuWeeklyAnthropometry.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly weight & waist log'**
+  String get profileMenuWeeklyAnthropometry;
+
+  /// No description provided for @homeWeeklyAnthropometryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly body check-in'**
+  String get homeWeeklyAnthropometryTitle;
+
+  /// No description provided for @homeWeeklyAnthropometryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your weight and waist this week to track your progress.'**
+  String get homeWeeklyAnthropometryDesc;
+
+  /// No description provided for @anthropometryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly body log'**
+  String get anthropometryTitle;
+
+  /// No description provided for @anthropometrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your weekly weight and optional waist measurement.'**
+  String get anthropometrySubtitle;
+
+  /// No description provided for @anthropometryWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg) *'**
+  String get anthropometryWeightLabel;
+
+  /// No description provided for @anthropometryWeightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. 74.5'**
+  String get anthropometryWeightHint;
+
+  /// No description provided for @anthropometryWeightRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your weight in kg'**
+  String get anthropometryWeightRequired;
+
+  /// No description provided for @anthropometryWeightInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid weight greater than 0'**
+  String get anthropometryWeightInvalid;
+
+  /// No description provided for @anthropometryWaistLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist (cm)'**
+  String get anthropometryWaistLabel;
+
+  /// No description provided for @anthropometryWaistHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional — e.g. 82.0'**
+  String get anthropometryWaistHint;
+
+  /// No description provided for @anthropometryWaistInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid waist measurement'**
+  String get anthropometryWaistInvalid;
+
+  /// No description provided for @anthropometryWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week number'**
+  String get anthropometryWeekLabel;
+
+  /// No description provided for @anthropometryWeekHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional — e.g. 1'**
+  String get anthropometryWeekHint;
+
+  /// No description provided for @anthropometryDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Record date'**
+  String get anthropometryDateLabel;
+
+  /// No description provided for @anthropometrySaveBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save weekly log'**
+  String get anthropometrySaveBtn;
+
+  /// No description provided for @anthropometrySaveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly log saved successfully'**
+  String get anthropometrySaveSuccess;
+
+  /// No description provided for @anthropometrySaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save log. Please try again.'**
+  String get anthropometrySaveError;
+
+  /// No description provided for @anthropometryHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chronological history'**
+  String get anthropometryHistoryTitle;
+
+  /// No description provided for @anthropometryHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No body measurements recorded yet.'**
+  String get anthropometryHistoryEmpty;
+
+  /// No description provided for @anthropometryHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load history'**
+  String get anthropometryHistoryError;
+
+  /// No description provided for @anthropometryWeekBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week}'**
+  String anthropometryWeekBadge(int week);
+
   /// No description provided for @profileSectionPreferences.
   ///
   /// In en, this message translates to:
@@ -4178,7 +4310,7 @@ abstract class AppLocalizations {
   /// No description provided for @myTestsSquatsName.
   ///
   /// In en, this message translates to:
-  /// **'Squats 1 min'**
+  /// **'Sit-to-Stand 1 min'**
   String get myTestsSquatsName;
 
   /// No description provided for @myTestsSquatsCategory.
@@ -5579,6 +5711,90 @@ abstract class AppLocalizations {
   /// **'Body part, type of pain...'**
   String get workoutFeedbackPainHint;
 
+  /// No description provided for @workoutFeedbackPainEvaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain level (VAS 0–10)'**
+  String get workoutFeedbackPainEvaLabel;
+
+  /// No description provided for @workoutFeedbackPainZoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain area'**
+  String get workoutFeedbackPainZoneLabel;
+
+  /// No description provided for @workoutFeedbackPainZoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g.: Left knee, right shoulder...'**
+  String get workoutFeedbackPainZoneHint;
+
+  /// No description provided for @workoutFeedbackPainTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain type'**
+  String get workoutFeedbackPainTypeLabel;
+
+  /// No description provided for @workoutFeedbackPainTypeJoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint'**
+  String get workoutFeedbackPainTypeJoint;
+
+  /// No description provided for @workoutFeedbackPainTypeMuscular.
+  ///
+  /// In en, this message translates to:
+  /// **'Muscular'**
+  String get workoutFeedbackPainTypeMuscular;
+
+  /// No description provided for @workoutFeedbackPainTypeBone.
+  ///
+  /// In en, this message translates to:
+  /// **'Bone'**
+  String get workoutFeedbackPainTypeBone;
+
+  /// No description provided for @workoutFeedbackAlarmSignalsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning signs'**
+  String get workoutFeedbackAlarmSignalsLabel;
+
+  /// No description provided for @workoutFeedbackAlarmChestPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest pain'**
+  String get workoutFeedbackAlarmChestPain;
+
+  /// No description provided for @workoutFeedbackAlarmSwelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Swelling'**
+  String get workoutFeedbackAlarmSwelling;
+
+  /// No description provided for @workoutFeedbackAlarmDizziness.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizziness'**
+  String get workoutFeedbackAlarmDizziness;
+
+  /// No description provided for @workoutFeedbackAlarmShortnessBreath.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortness of breath'**
+  String get workoutFeedbackAlarmShortnessBreath;
+
+  /// No description provided for @workoutFeedbackAlarmTingling.
+  ///
+  /// In en, this message translates to:
+  /// **'Tingling / numbness'**
+  String get workoutFeedbackAlarmTingling;
+
+  /// No description provided for @workoutFeedbackAlarmCantMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to bear weight'**
+  String get workoutFeedbackAlarmCantMove;
+
   /// No description provided for @workoutFeedbackAdditionalNotes.
   ///
   /// In en, this message translates to:
@@ -5750,7 +5966,7 @@ abstract class AppLocalizations {
   /// Selection info text
   ///
   /// In en, this message translates to:
-  /// **'The squats test is mandatory. The others enrich your profile and make your plan more accurate.'**
+  /// **'The sit-to-stand chair test is mandatory. The others enrich your profile and make your plan more accurate.'**
   String get onboardingTestSelectionInfo;
 
   /// Start button with test title
@@ -5819,124 +6035,124 @@ abstract class AppLocalizations {
   /// **'{day} · Week {week}'**
   String onboardingTestInstructionDateSubtitle(String day, int week);
 
-  /// Squats title
+  /// Chair sit-to-stand title
   ///
   /// In en, this message translates to:
-  /// **'Squats in 1 minute'**
+  /// **'Sit-to-Stand (Chair) 1 min'**
   String get testSquatsTitle;
 
-  /// Squats tag
+  /// Chair sit-to-stand tag
   ///
   /// In en, this message translates to:
   /// **'Lower body strength'**
   String get testSquatsTag;
 
-  /// Squats short desc
+  /// Chair sit-to-stand short desc
   ///
   /// In en, this message translates to:
-  /// **'Stand up, feet shoulder-width apart. Lower down to 90° knee flexion.'**
+  /// **'Sit on a firm chair and stand up fully as many times as possible in 1 minute.'**
   String get testSquatsDescShort;
 
-  /// Squats long desc
+  /// Chair sit-to-stand long desc
   ///
   /// In en, this message translates to:
-  /// **'This test helps us estimate your lower body muscular endurance and adjust your training starting point.'**
+  /// **'Count how many times you can sit down on a chair and stand up completely in 1 minute. Measures lower body functional strength and endurance.'**
   String get testSquatsDescLong;
 
-  /// Squats duration label
+  /// Chair sit-to-stand duration label
   ///
   /// In en, this message translates to:
   /// **'1 min'**
   String get testSquatsDurationLabel;
 
-  /// Squats start label
+  /// Chair sit-to-stand start label
   ///
   /// In en, this message translates to:
-  /// **'Start Squats'**
+  /// **'Start Chair Test'**
   String get testSquatsStartLabel;
 
-  /// Squats prep hint
+  /// Chair sit-to-stand prep hint
   ///
   /// In en, this message translates to:
-  /// **'Stand up, feet shoulder-width apart'**
+  /// **'Sit on a firm chair, feet flat on the floor'**
   String get testSquatsPrepHint;
 
-  /// Squats result hint
+  /// Chair sit-to-stand result hint
   ///
   /// In en, this message translates to:
-  /// **'Count complete repetitions'**
+  /// **'Count complete stand-ups'**
   String get testSquatsResultHint;
 
-  /// Squats measures desc
+  /// Chair sit-to-stand measures desc
   ///
   /// In en, this message translates to:
-  /// **'Strength endurance of quadriceps, glutes, and hamstrings. Predicts your capacity to maintain posture on bike, running stride, and power in any sporting discipline.'**
+  /// **'Functional strength and endurance of quadriceps, glutes, and hamstrings. Predicts lower body power and daily movement capacity.'**
   String get testSquatsMeasuresDesc;
 
-  /// Squats step 1 main
+  /// Chair sit-to-stand step 1 main
   ///
   /// In en, this message translates to:
-  /// **'Stand with feet shoulder-width apart. Toes slightly pointed outward (15–30°).'**
+  /// **'Sit in the middle of a firm chair without armrests, feet flat on the floor shoulder-width apart.'**
   String get testSquatsStep1Main;
 
-  /// Squats step 1 tip
+  /// Chair sit-to-stand step 1 tip
   ///
   /// In en, this message translates to:
-  /// **'No special footwear is needed — barefoot works perfectly.'**
+  /// **'Place the chair against a wall so it cannot slide.'**
   String get testSquatsStep1Tip;
 
-  /// Squats step 2 main
+  /// Chair sit-to-stand step 2 main
   ///
   /// In en, this message translates to:
-  /// **'Lower down until thighs are parallel to the floor — or as close as possible. Straight back, chest up.'**
+  /// **'Cross your arms over your chest (or keep them at your sides without pushing off).'**
   String get testSquatsStep2Main;
 
-  /// Squats step 2 tip
+  /// Chair sit-to-stand step 2 tip
   ///
   /// In en, this message translates to:
-  /// **'If you don\'t reach parallel, go as low as you can without pain.'**
+  /// **'Avoid using your hands to push off your thighs or the chair.'**
   String get testSquatsStep2Tip;
 
-  /// Squats step 3 main
+  /// Chair sit-to-stand step 3 main
   ///
   /// In en, this message translates to:
-  /// **'Rise by pushing through your heels. Fully extend knees and hips when reaching the top.'**
+  /// **'Stand up completely extending your knees and hips, then sit back down until your glutes touch the seat.'**
   String get testSquatsStep3Main;
 
-  /// Squats step 3 tip
+  /// Chair sit-to-stand step 3 tip
   ///
   /// In en, this message translates to:
-  /// **'Each rep counts only if you go all the way down AND all the way up.'**
+  /// **'Each rep counts only when you stand all the way up and sit back down.'**
   String get testSquatsStep3Tip;
 
-  /// Squats step 4 main
+  /// Chair sit-to-stand step 4 main
   ///
   /// In en, this message translates to:
-  /// **'Repeat at a pace you can maintain for the full 60 seconds. You can pause briefly if needed.'**
+  /// **'Repeat at a steady pace you can sustain for the full 60 seconds.'**
   String get testSquatsStep4Main;
 
-  /// Squats step 4 tip
+  /// Chair sit-to-stand step 4 tip
   ///
   /// In en, this message translates to:
   /// **'The timer does not stop.'**
   String get testSquatsStep4Tip;
 
-  /// Squats error 1
+  /// Chair sit-to-stand error 1
   ///
   /// In en, this message translates to:
-  /// **'Knees caving in — knees should always follow the direction of the feet.'**
+  /// **'Pushing off with hands — keep arms crossed or free without helping yourself up.'**
   String get testSquatsError1;
 
-  /// Squats error 2
+  /// Chair sit-to-stand error 2
   ///
   /// In en, this message translates to:
-  /// **'Heels lifting — if this happens, widen stance or place something thin under heels.'**
+  /// **'Not standing up fully — extend hips and knees completely on every rep.'**
   String get testSquatsError2;
 
-  /// Squats error 3
+  /// Chair sit-to-stand error 3
   ///
   /// In en, this message translates to:
-  /// **'Rounded back — keep chest high throughout the movement.'**
+  /// **'Not sitting all the way down — your glutes must touch the chair before standing again.'**
   String get testSquatsError3;
 
   /// Cooper title

@@ -11,6 +11,7 @@ import '../../providers/profile_provider.dart';
 import '../../providers/specialist_provider.dart';
 import 'edit_profile_screen.dart';
 import 'reporte_config_screen.dart';
+import 'weekly_anthropometry_screen.dart';
 import 'notifications_screen.dart';
 import 'connected_apps_screen.dart';
 import 'general_settings_screen.dart';
@@ -575,6 +576,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           onTap: () => Navigator.push(context,
                               MaterialPageRoute(
                                   builder: (_) => const ReporteConfigScreen()))
+                              .then((_) => _load()),
+                        ),
+                        _MenuItem(
+                          icon: Icons.monitor_weight_outlined,
+                          label: l10n.profileMenuWeeklyAnthropometry,
+                          onTap: () => Navigator.push(context,
+                              MaterialPageRoute(
+                                  builder: (_) => const WeeklyAnthropometryScreen()))
                               .then((_) => _load()),
                           isLast: true,
                         ),

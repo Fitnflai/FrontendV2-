@@ -14,10 +14,12 @@ import '../../services/cached_http.dart';
 class ProfileTestTimerScreen extends StatefulWidget {
   final int testIndex;
   final String? idResultadoExistente;
+  final int? semanaNumero;
   const ProfileTestTimerScreen({
     super.key,
     required this.testIndex,
     this.idResultadoExistente,
+    this.semanaNumero,
   });
 
   @override
@@ -43,7 +45,7 @@ class _ProfileTestTimerScreenState extends State<ProfileTestTimerScreen>
   bool    _submitting     = false;
 
   static const _testNames = [
-    'Sentadillas', 'Cooper', 'Flexiones', 'Plancha', 'Inclinacion',
+    'Pararse_Sentarse', 'Cooper', 'Flexiones', 'Plancha', 'Inclinacion',
   ];
 
   @override
@@ -152,14 +154,18 @@ class _ProfileTestTimerScreenState extends State<ProfileTestTimerScreen>
           }),
         );
       } else {
+        final Map<String, dynamic> payload = {
+          'nombre_test': _testNames[widget.testIndex],
+          'valor':       valorEnviar,
+          'unidad':      _cfg.unit == 'opciones' ? 'nivel' : _cfg.unit,
+        };
+        if (widget.semanaNumero != null) {
+          payload['semana_numero'] = widget.semanaNumero;
+        }
         res = await CachedHttp.post(
           Uri.parse('https://apifitnflai.com/onboarding/test/resultado'),
           headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer $token'},
-          body: jsonEncode({
-            'nombre_test': _testNames[widget.testIndex],
-            'valor':       valorEnviar,
-            'unidad':      _cfg.unit == 'opciones' ? 'nivel' : _cfg.unit,
-          }),
+          body: jsonEncode(payload),
         );
       }
 
