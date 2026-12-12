@@ -19,6 +19,7 @@ class _GeneratingScreenState extends State<GeneratingScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _rotCtrl;
   int _visibleStep = -1;
+  bool _hasError = false;
 
   List<_PlanStep> _getSteps(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -47,6 +48,12 @@ class _GeneratingScreenState extends State<GeneratingScreen>
   }
 
   Future<void> _animateSteps() async {
+    if (mounted) {
+      setState(() {
+        _hasError = false;
+        _visibleStep = -1;
+      });
+    }
     // Llamar al endpoint mientras se anima
     final planFuture = _generatePlan();
 
@@ -57,13 +64,18 @@ class _GeneratingScreenState extends State<GeneratingScreen>
     }
 
     // Esperar que el plan termine si aún no acabó
-    await planFuture;
+    final planOk = await planFuture;
+    if (!mounted) return;
+    if (!planOk) {
+      setState(() => _hasError = true);
+      return;
+    }
     await Future.delayed(const Duration(milliseconds: 800));
     if (!mounted) return;
     Navigator.pushReplacementNamed(context, AppRoutes.onboardingFeedback);
   }
 
-  Future<void> _generatePlan() async {
+  Future<bool> _generatePlan() async {
     final authProvider = context.read<AuthProvider>();
     final token = authProvider.token;
     final userId = authProvider.user?.id;
@@ -77,14 +89,33 @@ class _GeneratingScreenState extends State<GeneratingScreen>
           'Content-Type': 'application/json',
         },
         body: jsonEncode({ 'onboardingFechaInicio': onboardingFechaInicio, 'onboardingSemanas': onboardingSemanas }), // Pass collected data
-      );
+      ).timeout(const Duration(seconds: 45));
       debugPrint('GENERATE PLAN: ${res.statusCode} ${res.body}');
-      // Save completed step 7 after successful API response
-      if (userId != null) {
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        // Save completed step 7 after successful API response
         await OnboardingRouter.saveCompletedStep(userId, 7, token: token);
+        return true;
       }
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).onboardingSaveError(res.statusCode)),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+      return false;
     } catch (e) {
       debugPrint('GENERATE PLAN ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).onboardingTestTimerErrorConnection),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+      return false;
     }
   }
 
@@ -154,6 +185,24 @@ class _GeneratingScreenState extends State<GeneratingScreen>
                   step: steps[i],
                   visible: i <= _visibleStep,
                 )),
+                if (_hasError) ...[
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 46,
+                    child: ElevatedButton(
+                      onPressed: _animateSteps,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.orange,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Text(l10n.onboardingContinue),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

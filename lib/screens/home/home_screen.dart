@@ -36,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   Map<String, dynamic>? _entrenamientoHoy;
   final Map<String, Map<String, dynamic>> _planPorFecha = {};
+  final Set<String> _loadedWeeks = {};
   bool _checkinDone     = false;
   bool _anthropometryDoneThisWeek = true;
   bool _hasFetched = false;
@@ -141,43 +142,35 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     CachedHttp.clearCache();
 
-    // Default robusto: 90 días atrás para asegurar que traemos el plan activo entero
-    // incluso si fallan los pasos intermedios.
-    final robustFallback = DateTime.now().subtract(const Duration(days: 90));
-    String startDateQuery = _fmt(robustFallback);
-    _creationDate ??= robustFallback;
+    // Consultar /entrenamientos/semana usando el lunes de la semana del día seleccionado,
+    // no la fecha de registro (created_at), para evitar traer semanas pasadas o desplazadas por UTC.
+    final weekMonday = _weekMonday(day);
+    final String startDateQuery = _fmt(weekMonday);
+    _creationDate ??= DateTime.now().subtract(const Duration(days: 90));
 
-    debugPrint('🔍 DIAGNÓSTICO - INICIO DE CARGA: Día seleccionado: ${_fmt(day)}');
-    debugPrint('🔍 DIAGNÓSTICO - PASO 1: Consultando /users/me...');
+    debugPrint('🔍 DIAGNÓSTICO - INICIO DE CARGA: Día seleccionado: ${_fmt(day)}, semana lunes: $startDateQuery');
 
-    try {
-      final userRes = await CachedHttp.get(
-        Uri.parse('${AppConstants.baseUrl}/users/me'),
-        headers: {'Authorization': 'Bearer $token'},
-      );
-
-      debugPrint('🔍 DIAGNÓSTICO - PASO 1 RESPUESTA: Código ${userRes.statusCode}');
-      if (userRes.statusCode == 200) {
-        final userData = jsonDecode(userRes.body) as Map<String, dynamic>;
-        debugPrint('🔍 DIAGNÓSTICO - PASO 1 BODY: ${userRes.body}');
-        final rawCreatedAt = userData['created_at'] as String?;
-        if (rawCreatedAt != null && rawCreatedAt.isNotEmpty) {
-          startDateQuery = rawCreatedAt.split('T')[0].split(' ')[0];
-          debugPrint('🔍 DIAGNÓSTICO - FECHA REGISTRO PARSEADA: $startDateQuery');
-          final parsedDate = DateTime.tryParse(startDateQuery);
-          if (parsedDate != null && mounted) {
-            setState(() {
-              _creationDate = parsedDate;
-            });
+    if (_creationDate == null || !silent) {
+      try {
+        final userRes = await CachedHttp.get(
+          Uri.parse('${AppConstants.baseUrl}/users/me'),
+          headers: {'Authorization': 'Bearer $token'},
+        );
+        if (userRes.statusCode == 200) {
+          final userData = jsonDecode(userRes.body) as Map<String, dynamic>;
+          final rawCreatedAt = userData['created_at'] as String?;
+          if (rawCreatedAt != null && rawCreatedAt.isNotEmpty) {
+            final parsedDate = DateTime.tryParse(rawCreatedAt.split('T')[0].split(' ')[0]);
+            if (parsedDate != null && mounted) {
+              setState(() {
+                _creationDate = parsedDate;
+              });
+            }
           }
-        } else {
-          debugPrint('⚠️ DIAGNÓSTICO: "created_at" es nulo o vacío en /users/me. Usando fallback robusto: $startDateQuery');
         }
-      } else {
-        debugPrint('⚠️ DIAGNÓSTICO: Falló /users/me con código ${userRes.statusCode}. Usando fallback robusto: $startDateQuery');
+      } catch (e) {
+        debugPrint('❌ DIAGNÓSTICO: Excepción en /users/me: $e');
       }
-    } catch (e) {
-      debugPrint('❌ DIAGNÓSTICO: Excepción en PASO 1: $e. Usando fallback robusto: $startDateQuery');
     }
 
     debugPrint('🔍 DIAGNÓSTICO - PASO 2: Consultando /entrenamientos/semana con start_date=$startDateQuery...');
@@ -195,12 +188,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         final planRaw = decoded['plan'] as List<dynamic>? ?? [];
         debugPrint('🔍 DIAGNÓSTICO - CANTIDAD DE ELEMENTOS EN PLAN: ${planRaw.length}');
 
-        if (mounted && !silent) { // Clear plan por fecha only if not silent
+        if (mounted && !silent) {
           _planPorFecha.clear();
-        } else if (silent && mounted) {
-          // If silent, only update _entrenamientoHoy, don't clear the whole map
-          // This ensures existing plan stays on screen
+          _loadedWeeks.clear();
         }
+        _loadedWeeks.add(startDateQuery);
 
         for (final item in planRaw) {
           if (item is! Map) continue;
@@ -282,6 +274,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         _selectedDay = day;
         _entrenamientoHoy = _planPorFecha[_fmt(day)];
       });
+    }
+    final weekKey = _fmt(_weekMonday(day));
+    if (!_loadedWeeks.contains(weekKey)) {
+      _loadWeek(day, silent: true);
     }
   }
 

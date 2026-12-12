@@ -415,16 +415,14 @@ class _Step4BodyScreenState extends State<Step4BodyScreen> {
           'Authorization': 'Bearer $token',
         },
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 15));
       debugPrint('STEP5 HEALTH: ${res.statusCode} ${res.body}');
 
       if (!mounted) return;
 
       if (res.statusCode == 200 || res.statusCode == 201) {
         // Save completed step 4 after successful API response
-        if (userId != null) {
-          await OnboardingRouter.saveCompletedStep(userId, 4, token: token);
-        }
+        await OnboardingRouter.saveCompletedStep(userId, 4, token: token);
         if (!mounted) return;
         // Éxito — continuar al selector de tests
         Navigator.pushReplacementNamed(

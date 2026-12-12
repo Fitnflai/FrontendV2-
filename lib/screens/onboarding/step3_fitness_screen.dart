@@ -225,9 +225,9 @@ class _Step3FitnessScreenState extends State<Step3FitnessScreen> {
           if (token != null) 'Authorization': 'Bearer $token',
         },
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 15));
       debugPrint('STEP4 RESPONSE: ${res.statusCode} ${res.body}');
-      if (res.statusCode != 200) {
+      if (res.statusCode != 200 && res.statusCode != 201) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -239,14 +239,20 @@ class _Step3FitnessScreenState extends State<Step3FitnessScreen> {
         return;
       }
       // Save completed step 3 after successful API response
-      if (userId != null) {
-        await OnboardingRouter.saveCompletedStep(userId, 3, token: token);
-      }
+      await OnboardingRouter.saveCompletedStep(userId, 3, token: token);
     } catch (e) {
       debugPrint('STEP4 ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).onboardingTestTimerErrorConnection),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
       return;
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
     if (!mounted) return;
     if (_fechaInicio != null) {

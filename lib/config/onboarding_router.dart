@@ -189,28 +189,46 @@ class OnboardingRouter {
       case 5: return AppRoutes.step6Sport;
       case 6: return AppRoutes.generating;
       case 7: return AppRoutes.onboardingFeedback; // Step 8: Onboarding Feedback
-      default: return AppRoutes.home; // Fallback if onboarding is somehow complete but flag is false, or after final step
+      default:
+        // If onboarding is still marked incomplete and user has no active plan/trial,
+        // keep them on Step 8 instead of bypassing to Home.
+        if (!user.tienePlanActivo && !user.isTrial) {
+          return AppRoutes.onboardingFeedback;
+        }
+        return AppRoutes.home;
     }
   }
 
-  static Future<void> saveCompletedStep(String userId, int step, {String? token}) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('$_onboardingCompletedStepKey$userId', step);
+  static Future<bool> saveCompletedStep(String? userId, int step, {String? token}) async {
+    if (userId != null && userId.isNotEmpty) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('$_onboardingCompletedStepKey$userId', step);
+    }
 
     if (token != null && token.isNotEmpty) {
-      try {
-        final res = await http.patch(
-          Uri.parse('https://apifitnflai.com/onboarding/actualizar-paso-onboarding'),
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer $token',
-          },
-          body: jsonEncode({'onboarding_paso': step}),
-        ).timeout(const Duration(seconds: 4));
-        debugPrint('PATCH onboarding progress response: ${res.statusCode} ${res.body}');
-      } catch (e) {
-        debugPrint('Error patching onboarding progress to backend: $e');
+      for (int attempt = 0; attempt < 2; attempt++) {
+        try {
+          final res = await http.patch(
+            Uri.parse('https://apifitnflai.com/onboarding/actualizar-paso-onboarding'),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+            body: jsonEncode({'onboarding_paso': step}),
+          ).timeout(const Duration(seconds: 10));
+          debugPrint('PATCH onboarding progress response (attempt ${attempt + 1}): ${res.statusCode} ${res.body}');
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            return true;
+          }
+        } catch (e) {
+          debugPrint('Error patching onboarding progress to backend (attempt ${attempt + 1}): $e');
+        }
+        if (attempt == 0) {
+          await Future.delayed(const Duration(milliseconds: 500));
+        }
       }
+      return false;
     }
+    return false;
   }
 }

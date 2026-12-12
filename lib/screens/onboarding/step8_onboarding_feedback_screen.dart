@@ -331,15 +331,18 @@ class _OnboardingFeedbackScreenState extends State<OnboardingFeedbackScreen> {
                   onTap: isLoading
                       ? null
                       : () async {
-                          final success = await profileProvider.startFreeTrial(token);
+                          final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                          final alreadyHasMembership =
+                              (authProvider.user?.isTrial ?? false) ||
+                              (authProvider.user?.tienePlanActivo ?? false);
+                          final success = alreadyHasMembership
+                              ? true
+                              : await profileProvider.startFreeTrial(token);
                           if (success) {
                             if (!context.mounted) return;
-                            final authProvider = Provider.of<AuthProvider>(context, listen: false);
-                            await authProvider.refreshUser();
                             final userId = authProvider.user?.id;
-                            if (userId != null) {
-                              await OnboardingRouter.saveCompletedStep(userId, 8, token: token);
-                            }
+                            await OnboardingRouter.saveCompletedStep(userId, 8, token: token);
+                            await authProvider.refreshUser();
                             if (!context.mounted) return;
                             Navigator.pushAndRemoveUntil(
                               context,

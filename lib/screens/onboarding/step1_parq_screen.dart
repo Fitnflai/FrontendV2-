@@ -67,7 +67,7 @@ class _PARQScreenState extends State<PARQScreen> {
 
     try {
       final token = context.read<AuthProvider>().token;
-      await http.post(
+      final res = await http.post(
         Uri.parse('https://apifitnflai.com/onboarding/validar-y-guardar-parq'),
         headers: {
           'Content-Type': 'application/json',
@@ -84,11 +84,32 @@ class _PARQScreenState extends State<PARQScreen> {
           'detalles_condicion': _conditionCtrl.text.trim(),
           'acepto_declaracion_jurada': true,
         }),
-      );
-    } catch (_) {
-      // Continúa aunque falle — no bloquear el onboarding
+      ).timeout(const Duration(seconds: 15));
+      debugPrint('PARQ RESPONSE: ${res.statusCode} ${res.body}');
+      if (res.statusCode != 200 && res.statusCode != 201) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(context).onboardingSaveError(res.statusCode)),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+        return;
+      }
+    } catch (e) {
+      debugPrint('PARQ ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).onboardingTestTimerErrorConnection),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+      return;
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
 
     if (!mounted) return;

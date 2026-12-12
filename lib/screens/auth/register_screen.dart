@@ -227,11 +227,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
               onTap: () async {
                 final navigator = Navigator.of(context);
                 final ok = await auth.loginWithGoogle();
-                if (!mounted) return;
+                if (!context.mounted) return;
                 if (ok) {
-                  final targetRoute = (auth.user?.onboardingCompleto ?? false)
-                      ? AppRoutes.home
-                      : AppRoutes.parq;
+                  final targetRoute = await OnboardingRouter.getOnboardingTargetRoute(context);
+                  if (!context.mounted) return;
                   navigator.pushNamedAndRemoveUntil(
                       targetRoute, (_) => false);
                 }
@@ -245,11 +244,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
               onTap: () async {
                 final navigator = Navigator.of(context);
                 final ok = await auth.loginWithApple();
-                if (!mounted) return;
+                if (!context.mounted) return;
                 if (ok) {
-                  final targetRoute = (auth.user?.onboardingCompleto ?? false)
-                      ? AppRoutes.home
-                      : AppRoutes.parq;
+                  final targetRoute = await OnboardingRouter.getOnboardingTargetRoute(context);
+                  if (!context.mounted) return;
                   navigator.pushNamedAndRemoveUntil(
                       targetRoute, (_) => false);
                 }

@@ -256,7 +256,7 @@ class _Step2ProfileScreenState extends State<Step2ProfileScreen> {
           if (token != null) 'Authorization': 'Bearer $token',
         },
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 15));
       debugPrint('STEP3 RESPONSE: ${res.statusCode} ${res.body}');
 
       if (res.statusCode != 200 && res.statusCode != 201) {
@@ -271,14 +271,20 @@ class _Step2ProfileScreenState extends State<Step2ProfileScreen> {
         return;
       }
       // Save completed step 2 after successful API response
-      if (userId != null) {
-        await OnboardingRouter.saveCompletedStep(userId, 2, token: token);
-      }
+      await OnboardingRouter.saveCompletedStep(userId, 2, token: token);
     } catch (e) {
       debugPrint('STEP3 ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).onboardingTestTimerErrorConnection),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
       return;
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
     if (!mounted) return;
     Navigator.pushNamed(context, AppRoutes.step3Fitness);

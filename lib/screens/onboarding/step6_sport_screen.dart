@@ -575,10 +575,10 @@ class _Step6SportScreenState extends State<Step6SportScreen> {
           if (token != null) 'Authorization': 'Bearer $token',
         },
         body: jsonEncode(body),
-      );
+      ).timeout(const Duration(seconds: 15));
       debugPrint('SAVE RESPONSE: ${response.statusCode} ${response.body}');
 
-      if (response.statusCode != 200) {
+      if (response.statusCode != 200 && response.statusCode != 201) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -590,14 +590,20 @@ class _Step6SportScreenState extends State<Step6SportScreen> {
         return;
       }
       // Save completed step 6 after successful API response
-      if (userId != null) {
-        await OnboardingRouter.saveCompletedStep(userId, 6, token: token);
-      }
+      await OnboardingRouter.saveCompletedStep(userId, 6, token: token);
     } catch (e) {
       debugPrint('SAVE ERROR: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context).onboardingTestTimerErrorConnection),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
       return;
     } finally {
-      setState(() => _loading = false);
+      if (mounted) setState(() => _loading = false);
     }
     if (!mounted) return;
     context.read<AuthProvider>().onboardingSemanas = _semanas;
