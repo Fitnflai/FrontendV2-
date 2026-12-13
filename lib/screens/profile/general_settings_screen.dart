@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../config/app_routes.dart';
 import '../../config/app_theme_extension.dart';
+import '../../providers/theme_provider.dart';
 import '../../widgets/shared_widgets.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -30,11 +32,13 @@ class _GeneralSettingsScreenState extends State<GeneralSettingsScreen> {
   }
 
   void _loadSettings() async {
+    final isDark = context.read<ThemeProvider>().isDarkMode;
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     setState(() {
       _unidadDist = prefs.getString('selected_distance_unit') ?? 'km';
       _unidadAltura = prefs.getString('selected_height_unit') ?? 'Cm';
-      _modoOscuro = prefs.getBool('theme_dark_mode') ?? true;
+      _modoOscuro = isDark;
     });
   }
 
@@ -54,7 +58,10 @@ class _GeneralSettingsScreenState extends State<GeneralSettingsScreen> {
               icon: Icons.dark_mode_outlined,
               label: l10n.settingsDarkMode,
               value: _modoOscuro,
-              onChanged: (v) => setState(() => _modoOscuro = v),
+              onChanged: (v) {
+                setState(() => _modoOscuro = v);
+                context.read<ThemeProvider>().toggleTheme(v);
+              },
             ),
           ]),
           const SizedBox(height: 20),
@@ -107,7 +114,8 @@ class _GeneralSettingsScreenState extends State<GeneralSettingsScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('selected_distance_unit', _unidadDist);
     await prefs.setString('selected_height_unit', _unidadAltura);
-    await prefs.setBool('theme_dark_mode', _modoOscuro);
+    if (!mounted) return;
+    await context.read<ThemeProvider>().toggleTheme(_modoOscuro);
 
     if (!mounted) return;
 

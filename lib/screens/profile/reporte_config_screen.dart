@@ -128,10 +128,10 @@ class _ReporteConfigScreenState extends State<ReporteConfigScreen> {
                 Expanded(
                   child: CupertinoTheme(
                     data: CupertinoThemeData(
-                      brightness: Brightness.dark,
+                      brightness: Theme.of(context).brightness,
                       textTheme: CupertinoTextThemeData(
                         dateTimePickerTextStyle: TextStyle(
-                          color: Colors.white,
+                          color: theme.text,
                           fontSize: 22,
                         ),
                       ),
