@@ -14,7 +14,23 @@
       },
       "oauth_client": [
         {
-          "client_id": "534984050804-nfbgd9vhfjh240gpdivvbm9pptres87m.apps.googleusercontent.com",
+          "client_id": "534984050804-7qaa2pju9iqi14kuqhm6s9u49g69kr8l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fitnflai.frontend",
+            "certificate_hash": "94b27db72fdf3dc15af46806e086bbb0a5f7c1c2"
+          }
+        },
+        {
+          "client_id": "534984050804-s77eet9157fqc7431vjm6cgon7os22ce.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fitnflai.frontend",
+            "certificate_hash": "641e1e2643c072c0a27d9996bb158b3aa0470a85"
+          }
+        },
+        {
+          "client_id": "534984050804-irqrker0g1qfl5e2nt3k1id9aqggmkf0.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
@@ -27,7 +43,7 @@
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "534984050804-nfbgd9vhfjh240gpdivvbm9pptres87m.apps.googleusercontent.com",
+              "client_id": "534984050804-irqrker0g1qfl5e2nt3k1id9aqggmkf0.apps.googleusercontent.com",
               "client_type": 3
             },
             {
