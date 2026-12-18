@@ -392,7 +392,7 @@ class _Step5BodyScreenState extends State<Step5BodyScreen> {
           'tipo_lesion':     'cronica',
           'zona_afectada':   _surgeryCtrl.text.trim().isNotEmpty
               ? _surgeryCtrl.text.trim() : 'No especificada',
-          'nivel_dolor_eva': 0,
+          'nivel_dolor_eva': 1,
         });
       }
 
@@ -419,32 +419,19 @@ class _Step5BodyScreenState extends State<Step5BodyScreen> {
 
       if (!mounted) return;
 
-      if (res.statusCode == 200 || res.statusCode == 201) {
-        // Éxito — continuar al selector de tests
+      if (res.statusCode != 200 && res.statusCode != 201) {
+        debugPrint('STEP5 SAVE ERROR: ${res.statusCode} ${_parseError(res.body)}');
+      }
+    } catch (e) {
+      debugPrint('STEP5 ERROR: $e');
+    } finally {
+      if (mounted) {
+        setState(() => _loading = false);
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (_) => const TestSelectionScreen()),
         );
-      } else {
-        // Error del servidor
-        final msg = _parseError(res.body);
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Error al guardar: $msg'),
-          backgroundColor: AppColors.redMid,
-          duration: const Duration(seconds: 3),
-        ));
       }
-    } catch (e) {
-      debugPrint('STEP5 ERROR: $e');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Error de conexión. Verifica tu red e intenta de nuevo.'),
-          backgroundColor: AppColors.redMid,
-          duration: Duration(seconds: 3),
-        ));
-      }
-    } finally {
-      if (mounted) setState(() => _loading = false);
     }
   }
 
@@ -548,7 +535,7 @@ class _Step5BodyScreenState extends State<Step5BodyScreen> {
                         _FieldLabel(label: l10n.onboardingBodyInjuryPainLevel),
                         const SizedBox(height: 4),
                         Row(children: [
-                          const Text('0', style: TextStyle(color: AppColors.grey, fontSize: 12)),
+                          const Text('1', style: TextStyle(color: AppColors.grey, fontSize: 12)),
                           Expanded(
                             child: SliderTheme(
                               data: SliderTheme.of(context).copyWith(
@@ -562,9 +549,9 @@ class _Step5BodyScreenState extends State<Step5BodyScreen> {
                               ),
                               child: Slider(
                                 value: _injuryNivelDolor,
-                                min: 0,
+                                min: 1,
                                 max: 10,
-                                divisions: 10,
+                                divisions: 9,
                                 label: _injuryNivelDolor.round().toString(),
                                 onChanged: (v) => setState(() => _injuryNivelDolor = v),
                               ),
